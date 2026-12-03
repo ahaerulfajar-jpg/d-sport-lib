@@ -1,0 +1,12 @@
+# =========================================================
+# FOLDER STORAGE
+# =========================================================
+# Berisi PDF modul dan gambar cover. File hanya boleh dikirim
+# lewat lihat_modul.php / lihat_cover.php, dan tidak boleh
+# ada skrip yang dijalankan dari folder ini.
+
+Options -Indexes
+
+<FilesMatch "\.(php|phtml|phar|php[0-9]|cgi|pl|py|sh|htaccess)$">
+    Require all denied
+</FilesMatch>

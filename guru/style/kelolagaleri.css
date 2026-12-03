@@ -1,0 +1,262 @@
+/* =========================================================
+   KELOLA GALERI — pelengkap style/kelolavideo.css
+   Galeri murni foto: cukup unggah, tanpa judul/kategori.
+   ========================================================= */
+
+.galeri-banner .banner-icon {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.ghost-btn:hover {
+    background: var(--primary-light);
+    border-color: #c9d9ff;
+    color: var(--primary);
+}
+
+/* ---------- Notifikasi ---------- */
+
+.galeri-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.galeri-alert.success {
+    background: var(--green-light);
+    color: #07724f;
+    border: 1px solid #b8ecda;
+}
+
+.galeri-alert.error {
+    background: var(--red-light);
+    color: #b0303c;
+    border: 1px solid #ffd0d5;
+}
+
+.galeri-alert i {
+    font-size: 15px;
+}
+
+/* ---------- Statistik (hanya 2 kartu) ---------- */
+
+.galeri-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* ---------- Grid kelola foto ---------- */
+
+.galeri-manage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.galeri-manage-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #eef3fb;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(25, 53, 100, 0.06);
+    aspect-ratio: 4 / 3;
+}
+
+.galeri-manage-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.galeri-manage-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.galeri-manage-item:hover .galeri-manage-photo img {
+    transform: scale(1.05);
+}
+
+.galeri-manage-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.galeri-manage-delete button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--red);
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(20, 30, 60, 0.18);
+    transition: 0.2s;
+}
+
+.galeri-manage-delete button:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+.galeri-manage-lock {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--text-soft);
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(20, 30, 60, 0.14);
+}
+
+/* ---------- Kotak kosong ---------- */
+
+.galeri-empty-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 60px 24px;
+    margin-bottom: 40px;
+    text-align: center;
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+}
+
+.galeri-empty-box i {
+    font-size: 36px;
+    color: #c3d2ea;
+    margin-bottom: 8px;
+}
+
+.galeri-empty-box strong {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.galeri-empty-box span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ---------- Dropzone unggah ---------- */
+
+.galeri-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 26px 20px;
+    border: 2px dashed #cdd9ee;
+    border-radius: 12px;
+    background: #f8fbff;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.galeri-dropzone-lg {
+    padding: 44px 24px;
+}
+
+.galeri-dropzone:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.galeri-dropzone i {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.galeri-dropzone strong {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.galeri-dropzone span {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+.galeri-dropzone input[type="file"] {
+    display: none;
+}
+
+/* ---------- Pratinjau ---------- */
+
+.galeri-preview {
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    max-height: 300px;
+}
+
+.galeri-preview img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    background: #f2f6fd;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+    .heading-actions {
+        width: 100%;
+    }
+
+    .heading-actions .ghost-btn,
+    .heading-actions .add-video-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .galeri-manage-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+    }
+}

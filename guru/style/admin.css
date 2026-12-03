@@ -1,0 +1,667 @@
+/* =========================================================
+   PANEL ADMIN — Kelola Akun Guru & Persetujuan Konten
+   Dipakai oleh: admin_akun.php, admin_konten.php
+========================================================= */
+
+.admin-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.admin-eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2f5dcc;
+    margin-bottom: 6px;
+}
+
+.admin-head h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: #071735;
+}
+
+.admin-head p {
+    margin: 0;
+    font-size: 13px;
+    color: #5b6b8c;
+}
+
+.admin-head-stats {
+    display: flex;
+    gap: 10px;
+}
+
+.ahs-item {
+    background: #fff;
+    border: 1px solid #e2e7f0;
+    border-radius: 14px;
+    min-width: 84px;
+    padding: 12px 14px;
+    text-align: center;
+}
+
+.ahs-item b {
+    display: block;
+    font-size: 20px;
+    color: #071735;
+}
+
+.ahs-item span {
+    font-size: 10px;
+    color: #5b6b8c;
+    font-weight: 600;
+}
+
+/* ---- Alert ---- */
+
+.admin-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    border: 1px solid;
+}
+
+.admin-alert > i {
+    font-size: 18px;
+    margin-top: 1px;
+}
+
+.admin-alert b { display: block; color: #071735; }
+.admin-alert span { color: #5b6b8c; }
+
+.admin-alert-success { background: #e9f9f2; border-color: #b8ecd9; }
+.admin-alert-success > i { color: #079b6e; }
+
+.admin-alert-error { background: #fdeeee; border-color: #f5c9c9; }
+.admin-alert-error > i { color: #d64545; }
+
+.admin-alert-warning { background: #fff7e6; border-color: #f6ddb0; }
+.admin-alert-warning > i { color: #b7791f; }
+
+/* ---- Kartu ---- */
+
+.admin-card {
+    background: #fff;
+    border: 1px solid #e2e7f0;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(39, 75, 151, .05);
+}
+
+.admin-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.admin-card-head h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #071735;
+}
+
+.admin-card-head span {
+    font-size: 12px;
+    color: #5b6b8c;
+    font-weight: 600;
+}
+
+/* ---- Tabel ---- */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.admin-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: #8a97ad;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf0f6;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f1f3f8;
+    font-size: 13px;
+    color: #2a3b5f;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover { background: #fafbfe; }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+
+.admin-guru {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b6fe0, #264a9e);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-guru b { display: block; font-size: 13px; color: #071735; }
+.admin-guru small { display: block; font-size: 11px; color: #8a97ad; }
+
+.admin-saya {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    background: #e5edff;
+    color: #2f5dcc;
+    border-radius: 8px;
+    padding: 2px 8px;
+}
+
+.admin-kontak { color: #5b6b8c; font-size: 12px; }
+
+.admin-konten span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #5b6b8c;
+    margin-right: 12px;
+}
+
+.admin-konten i { color: #97a3b8; }
+
+/* ---- Badge ---- */
+
+.admin-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.admin-badge.role-admin { background: #f1e9ff; color: #7a3ee9; }
+.admin-badge.role-guru  { background: #eef1f6; color: #5b6b8c; }
+.admin-badge.aktif      { background: #def7ef; color: #079b6e; }
+.admin-badge.pending    { background: #e5edff; color: #2f5dcc; }
+.admin-badge.ditolak    { background: #fdeeee; color: #d64545; }
+
+/* ---- Aksi ---- */
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.admin-actions form { margin: 0; }
+
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.admin-btn.success { background: #0fbb8a; color: #fff; }
+.admin-btn.success:hover { background: #0ba87c; }
+
+.admin-btn.danger { background: #fdeeee; color: #d64545; }
+.admin-btn.danger:hover { background: #fbdcdc; }
+
+.admin-btn.neutral { background: #eef1f6; color: #4b5b7c; }
+.admin-btn.neutral:hover { background: #e2e7f0; }
+
+.admin-link { background: #e5edff; color: #2f5dcc; }
+
+.admin-muted { color: #c2cbd9; font-size: 12px; }
+
+/* ---- Jenis konten ---- */
+
+.admin-jenis {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.admin-jenis.modul { background: #e5edff; color: #2f5dcc; }
+.admin-jenis.video { background: #fee9ef; color: #d64545; }
+
+/* ---- Kosong ---- */
+
+.admin-kosong {
+    text-align: center;
+    padding: 48px 20px;
+}
+
+.admin-kosong > i {
+    font-size: 40px;
+    color: #9fc3ff;
+    margin-bottom: 14px;
+}
+
+.admin-kosong h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: #071735;
+}
+
+.admin-kosong p {
+    margin: 0;
+    font-size: 12px;
+    color: #8a97ad;
+}
+
+/* =========================================================
+   RIWAYAT AKTIVITAS
+========================================================= */
+
+.riwayat-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px;
+    background: #f7f9fd;
+    border: 1px solid #e9edf5;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.rf-search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.rf-search > i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #97a3b8;
+    font-size: 13px;
+}
+
+.rf-search input {
+    width: 100%;
+    border: 1px solid #dfe5ef;
+    border-radius: 10px;
+    padding: 9px 12px 9px 34px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #fff;
+    color: #2a3b5f;
+    outline: none;
+}
+
+.rf-search input:focus {
+    border-color: #2f5dcc;
+}
+
+.rf-select select {
+    border: 1px solid #dfe5ef;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    background: #fff;
+    color: #2a3b5f;
+    outline: none;
+    cursor: pointer;
+}
+
+.rf-reset { background: #fff; border: 1px solid #e2e7f0; }
+
+/* Badge aksi */
+
+.rw-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.rw-badge.sukses { background: #def7ef; color: #079b6e; }
+.rw-badge.danger { background: #fdeeee; color: #d64545; }
+.rw-badge.netral { background: #eef1f6; color: #4b5b7c; }
+
+/* Badge jenis */
+
+.rw-jenis {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.rw-jenis.modul { background: #e5edff; color: #2f5dcc; }
+.rw-jenis.video { background: #fee9ef; color: #d64545; }
+.rw-jenis.guru  { background: #e9f9f2; color: #079b6e; }
+.rw-jenis.lain  { background: #eef1f6; color: #5b6b8c; }
+
+.rw-id   { color: #b6c0d2; font-size: 10px; }
+.rw-ket  { color: #8a97ad; font-size: 11px; }
+.rw-ip   { margin-right: 6px; color: #b6c0d2; }
+
+/* Pagination */
+
+.rw-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.rw-page {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid #e2e7f0;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5b7c;
+    text-decoration: none;
+}
+
+.rw-page:hover { border-color: #2f5dcc; color: #2f5dcc; }
+
+.rw-page.aktif {
+    background: #2f5dcc;
+    border-color: #2f5dcc;
+    color: #fff;
+}
+
+.rw-dots { color: #b6c0d2; font-size: 12px; padding: 0 2px; }
+
+/* ---- Responsif ---- */
+
+@media (max-width: 760px) {
+    .admin-head { align-items: flex-start; }
+    .admin-head-stats { width: 100%; }
+    .ahs-item { flex: 1; }
+    .rf-search { min-width: 100%; }
+}.admin-actions .admin-btn {
+    flex: 0 0 auto;
+}
+
+/* Modal Tolak Konten */
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+}
+.admin-modal-overlay.show {
+    display: flex;
+}
+.admin-modal-card {
+    width: min(520px, 100%);
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.25);
+    position: relative;
+    overflow: hidden;
+    animation: adminModalIn 0.2s ease;
+}
+@keyframes adminModalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.admin-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    border: none;
+    background: #f8fafc;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #475569;
+}
+.admin-modal-head {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 26px 28px 16px;
+}
+.admin-modal-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+.admin-modal-icon.danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+.admin-modal-head h3 {
+    margin: 0;
+    font-size: 18px;
+}
+.admin-modal-head p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+.admin-modal-info {
+    margin: 0 28px 18px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.ami-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+.ami-row:last-child {
+    border-bottom: none;
+}
+.ami-row span {
+    color: #64748b;
+}
+.ami-row b {
+    text-align: right;
+}
+.admin-modal-label {
+    display: block;
+    margin: 0 28px 10px;
+    font-weight: 600;
+    font-size: 13px;
+}
+.admin-modal-label span {
+    color: #dc2626;
+}
+.admin-modal-textarea {
+    width: calc(100% - 56px);
+    margin: 0 28px 18px;
+    min-height: 120px;
+    border-radius: 14px;
+    border: 1px solid #dbe4f0;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+.admin-modal-textarea:focus {
+    outline: none;
+    border-color: rgba(220, 38, 38, 0.8);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.05);
+}
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 0 28px 26px;
+}
+
+/* Modal Reset Password Guru */
+.admin-modal-icon.key {
+    background: #e5edff;
+    color: #2f5dcc;
+}
+.admin-modal-card.reset-password-card {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+}
+.admin-btn.primary {
+    background: #2f5dcc;
+    color: #fff;
+}
+.admin-btn.primary:hover {
+    background: #244aa3;
+}
+.admin-btn[disabled] {
+    opacity: .7;
+    cursor: not-allowed;
+}
+.admin-modal-body {
+    padding: 0 28px;
+}
+.admin-modal-field {
+    margin-bottom: 14px;
+}
+.admin-modal-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #5b6b8c;
+    margin-bottom: 6px;
+}
+.admin-modal-field input {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #dbe4f0;
+    border-radius: 11px;
+    padding: 0 13px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #071735;
+    background: #fff;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.admin-modal-field input:focus {
+    border-color: #2f5dcc;
+    box-shadow: 0 0 0 3px #e5edff;
+}
+.admin-password-field {
+    position: relative;
+}
+.admin-password-field input {
+    padding-right: 46px;
+}
+.admin-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #8a97ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.admin-password-toggle:hover,
+.admin-password-toggle:focus-visible {
+    background: #e5edff;
+    color: #2f5dcc;
+    outline: none;
+}
+.admin-modal-body .admin-alert {
+    margin-bottom: 14px;
+}
+.admin-modal-body .admin-alert[hidden] {
+    display: none;
+}
+.admin-reset-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0 0 18px;
+    font-size: 11px;
+    color: #8a97ad;
+    line-height: 1.5;
+}
+.admin-reset-form {
+    margin: 0;
+}

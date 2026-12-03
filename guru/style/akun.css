@@ -1,0 +1,448 @@
+/* =========================================================
+   HALAMAN AKUN GURU (Profil & Pengaturan)
+   Dimuat setelah guru.css, memakai variabel :root guru.css
+========================================================= */
+
+/* ---------- Hero profil / pengaturan ---------- */
+.akun-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #1f4496 100%);
+    border-radius: 18px;
+    padding: 28px 30px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.akun-hero::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -70px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.akun-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.akun-hero-icon {
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.akun-hero-info {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.akun-hero-info span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+}
+
+.akun-hero-info h1 {
+    font-size: 22px;
+    margin: 3px 0 8px;
+}
+
+.akun-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.akun-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+.akun-hero-actions {
+    margin-left: auto;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+/* ---------- Tombol umum ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-hero {
+    background: #ffffff;
+    color: var(--primary);
+}
+
+.btn-hero:hover {
+    background: #eef4ff;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ---------- Grid 2 kolom ---------- */
+.akun-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.akun-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.akun-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.akun-card-header .ic {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.akun-card-header .ic.green {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.akun-card-header h3 {
+    font-size: 15px;
+}
+
+.akun-card-header p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+}
+
+/* ---------- Daftar info (baris label : nilai) ---------- */
+.akun-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.akun-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+}
+
+.akun-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.akun-row label {
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.akun-row b {
+    color: var(--text-primary);
+    text-align: right;
+    word-break: break-word;
+    font-weight: 600;
+}
+
+/* ---------- Statistik mini ---------- */
+.akun-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.akun-mini {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+}
+
+.akun-mini i {
+    font-size: 15px;
+}
+
+.akun-mini strong {
+    display: block;
+    font-size: 19px;
+    margin: 5px 0 2px;
+}
+
+.akun-mini span {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.akun-mini.blue i { color: var(--primary); }
+.akun-mini.green i { color: var(--green); }
+.akun-mini.purple i { color: var(--purple); }
+
+/* ---------- Pintasan cepat ---------- */
+.akun-quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.akun-quick a {
+    height: 42px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.akun-quick a:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+/* ---------- Form ---------- */
+.akun-form .field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 0 13px;
+    font-size: 13px;
+    background: var(--white);
+    color: var(--text-primary);
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* ---------- Toggle Password ---------- */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 44px;
+}
+
+.password-field .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.password-field .toggle-password:hover,
+.password-field .toggle-password:focus-visible {
+    background: var(--primary-light);
+    color: var(--primary);
+    outline: none;
+}
+
+.akun-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.5;
+}
+
+/* ---------- Alert (sama seperti auth.css) ---------- */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.alert-error {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+    .akun-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .akun-hero {
+        flex-wrap: wrap;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .akun-avatar {
+        width: 66px;
+        height: 66px;
+        font-size: 26px;
+        border-radius: 19px;
+    }
+
+    .akun-hero-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 22px;
+        border-radius: 17px;
+    }
+
+    .akun-hero-info h1 {
+        font-size: 18px;
+    }
+
+    .akun-hero-actions {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .akun-hero-actions .btn {
+        width: 100%;
+    }
+
+    .akun-card {
+        padding: 18px;
+    }
+
+    .akun-mini-stats {
+        gap: 8px;
+    }
+
+    .akun-mini strong {
+        font-size: 17px;
+    }
+
+    .akun-quick {
+        grid-template-columns: 1fr;
+    }
+}

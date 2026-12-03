@@ -1,0 +1,113 @@
+# =========================================================
+# PENGAMANAN DASAR D-SPORT LIB
+# =========================================================
+
+# Jangan tampilkan daftar isi folder.
+Options -Indexes
+
+# Jangan sajikan file yang tidak seharusnya diakses publik.
+<FilesMatch "\.(sql|sqlite|sqlite3|dump|log|md|ini|sh|bak|old|orig|swp|dist|env|json|lock|yml|yaml|toml)$">
+    Require all denied
+</FilesMatch>
+
+# File kredensial / konfigurasi tetap tidak boleh diunduh.
+<FilesMatch "(kredensial\.local\.php|\.local\.php|\.gitignore|\.gitattributes|composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+
+# Folder alat & cadangan tidak boleh diakses dari browser.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:tools|backup|_backup_db)/ - [F,L]
+</IfModule>
+
+# Header keamanan dasar.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set X-XSS-Protection "1; mode=block"
+    # Sembunyikan versi PHP dari pengunjung.
+    Header always unset X-Powered-By
+</IfModule>
+# Catatan: versi PHP sudah disembunyikan lewat php.ini (expose_php=Off),
+# karena expose_php bertipe PHP_INI_SYSTEM (tidak bisa diubah dari .htaccess).
+# Saat pindah ke hosting, pastikan expose_php = Off pada php.ini/panel.
+
+# =========================================================
+# KEAMANAN COOKIE SESI
+# =========================================================
+# Diterapkan HANYA untuk aplikasi ini (scoped lewat .htaccess),
+# jadi tidak mengganggu aplikasi lain di htdocs.
+#   - HttpOnly        : cookie tidak bisa dibaca JavaScript (mitigasi XSS)
+#   - SameSite=Lax    : cookie tidak ikut pada permintaan lintas situs
+#                       (lapisan kedua setelah token CSRF)
+#   - use_strict_mode : tolak ID sesi buatan penyerang (anti session fixation)
+# Catatan: session.cookie_secure diaktifkan saat aplikasi sudah pakai HTTPS.
+<IfModule php_module>
+    php_value session.cookie_httponly 1
+    php_value session.cookie_samesite Lax
+    php_value session.use_strict_mode 1
+</IfModule>
+<IfModule mod_php.c>
+    php_value session.cookie_httponly 1
+    php_value session.cookie_samesite Lax
+    php_value session.use_strict_mode 1
+</IfModule>
+
+# =========================================================
+# PERFORMANCE
+# =========================================================
+
+# Aset statis (CSS, JS, gambar, font) disimpan di browser.
+# 1 hari: tetap meringankan server saat ramai, tapi aman untuk masa
+# pengembangan. Saat siap rilis, bisa dinaikkan ke 7 hari + versi
+# URL (?v=...) supaya update masih langsung terlihat.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|mjs|jpe?g|png|webp|gif|svg|avif|woff2?|ttf)$">
+        Header set Cache-Control "public, max-age=86400, immutable"
+    </FilesMatch>
+</IfModule>
+
+# Kompresi konten teks (HTML, CSS, JS) saat dikirim ke siswa.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+# Setiap permintaan tiap kali memuat ulang halaman ini:
+# <IfModule mod_expires.c>
+#     ExpiresActive On
+#     ExpiresDefault "access plus 1 hour"
+# </IfModule>
+
+# =========================================================
+# KHUSUS PRODUKSI
+# =========================================================
+# Buka komentar blok di bawah ini SETELAH aplikasi dipasang di
+# hosting dan domainnya sudah punya sertifikat HTTPS (SSL).
+# =========================================================
+
+# 1) Paksa semua akses lewat HTTPS.
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# </IfModule>
+
+# 2) Cookie sesi hanya dikirim lewat HTTPS.
+# <IfModule php_module>
+#     php_value session.cookie_secure 1
+# </IfModule>
+# <IfModule mod_php.c>
+#     php_value session.cookie_secure 1
+# </IfModule>
+
+# 3) HSTS: paksa browser selalu pakai HTTPS.
+#    Aktifkan HANYA setelah HTTPS terbukti stabil (sulit dibatalkan).
+# <IfModule mod_headers.c>
+#     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+# </IfModule>

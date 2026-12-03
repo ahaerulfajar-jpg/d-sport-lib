@@ -1,0 +1,47 @@
+# =========================================================
+# Kredensial & konfigurasi lokal
+# =========================================================
+config/kredensial.local.php
+.env
+.env.*
+!.env.example
+
+# =========================================================
+# Dump database & log
+# =========================================================
+*.sql
+*.sql.gz
+*.log
+
+# =========================================================
+# Data runtime / unggahan pengguna (tidak untuk repositori)
+# =========================================================
+/storage/cache/*
+!/storage/cache/.gitkeep
+!/storage/cache/.htaccess
+
+/storage/modul/*
+!/storage/modul/.gitkeep
+!/storage/modul/.htaccess
+
+/storage/cover/*
+!/storage/cover/.gitkeep
+!/storage/cover/.htaccess
+
+/storage/galeri/*
+!/storage/galeri/.gitkeep
+!/storage/galeri/.htaccess
+
+# Folder upload cadangan milik panel guru (jika dibuat)
+/guru/storage/
+
+# =========================================================
+# Berkas sistem & editor
+# =========================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/

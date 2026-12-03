@@ -1,0 +1,513 @@
+/* =========================================================
+   MONITORING GURU
+   Melengkapi guru.css (dipakai di guru/monitoring.php)
+========================================================= */
+
+
+/* =========================================================
+   01. STAT CARD: baris keterangan tambahan + varian merah
+========================================================= */
+
+.stat-card > div:last-child {
+    min-width: 0;
+}
+
+.stat-card small {
+    display: block;
+    margin-top: 5px;
+    color: #91a0bc;
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.icon.red {
+    color: var(--red);
+    background: var(--red-light);
+}
+
+
+/* =========================================================
+   02. KARTU UMUM
+========================================================= */
+
+.mon-card {
+    margin-top: 26px;
+    padding: 22px 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--white);
+}
+
+.mon-head {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.mon-head h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #071735;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mon-head h3 i {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.mon-head p {
+    margin-top: 6px;
+    max-width: 620px;
+    color: #8795af;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.mon-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 19px;
+    margin-top: 26px;
+}
+
+/* Kartu di dalam grid sudah punya jarak dari grid, jangan dobel */
+.mon-grid > .mon-card {
+    margin-top: 0;
+}
+
+.mon-grid-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+}
+
+.mon-list-label {
+    margin-bottom: 10px;
+    color: #909db5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.mon-empty {
+    padding: 14px 0;
+    color: #9aa8c2;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   03. SKOR KESEHATAN KONTEN
+========================================================= */
+
+.mon-score {
+    flex-shrink: 0;
+    width: 132px;
+}
+
+.mon-score-text {
+    margin-bottom: 7px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mon-score-text strong {
+    color: #071735;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.mon-score-text span {
+    color: #8795af;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.mon-score-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: #eef2f9;
+    overflow: hidden;
+}
+
+.mon-score-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--green);
+}
+
+.mon-score.kuning .mon-score-bar i {
+    background: var(--orange);
+}
+
+.mon-score.merah .mon-score-bar i {
+    background: var(--red);
+}
+
+
+/* =========================================================
+   04. DAFTAR MASALAH
+========================================================= */
+
+.mon-issues {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mon-issue {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 12px;
+    background: #fbfcfe;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.mon-issue.tinggi {
+    border-left-color: var(--red);
+    background: #fff7f8;
+}
+
+.mon-issue.sedang {
+    border-left-color: var(--orange);
+    background: #fffaf2;
+}
+
+.mon-issue.rendah {
+    border-left-color: var(--primary);
+}
+
+.mon-issue.bersih {
+    border-left-color: var(--green);
+    background: #f4fdfa;
+}
+
+.mon-issue-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.mon-issue.tinggi .mon-issue-icon {
+    color: var(--red);
+    background: var(--red-light);
+}
+
+.mon-issue.sedang .mon-issue-icon {
+    color: var(--orange);
+    background: var(--orange-light);
+}
+
+.mon-issue.bersih .mon-issue-icon {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.mon-issue-text {
+    flex: 1;
+    min-width: 200px;
+}
+
+.mon-issue-text b {
+    display: block;
+    color: #071735;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mon-issue-text span {
+    display: block;
+    margin-top: 4px;
+    color: #8795af;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.mon-issue em {
+    flex-shrink: 0;
+    min-width: 34px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: #eef2f9;
+    color: #4b5c7d;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    text-align: center;
+}
+
+.mon-issue.tinggi em {
+    background: var(--red-light);
+    color: #b8353f;
+}
+
+.mon-issue.sedang em {
+    background: var(--orange-light);
+    color: #a36000;
+}
+
+.mon-issue a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.mon-issue a:hover {
+    background: #dbe6ff;
+}
+
+
+/* =========================================================
+   05. TABEL SEBARAN PER KELAS
+========================================================= */
+
+.mon-table {
+    width: 100%;
+}
+
+.mon-tr {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: grid;
+    grid-template-columns: 1.7fr 0.7fr 0.7fr 0.9fr;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #071735;
+}
+
+.mon-tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.mon-th {
+    padding-top: 0;
+    color: #909db5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.mon-th span:not(:first-child),
+.mon-tr > span:not(:first-child) {
+    text-align: center;
+}
+
+.mon-kelas b {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mon-kelas i {
+    display: block;
+    height: 5px;
+    margin-top: 7px;
+    border-radius: 99px;
+    background: #eef2f9;
+    overflow: hidden;
+}
+
+.mon-kelas i u {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #2f5dcc, #3474eb);
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   06. DAFTAR RANKING & DAFTAR SEDERHANA
+========================================================= */
+
+.mon-rank-list,
+.mon-plain-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.mon-rank {
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mon-plain {
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mon-rank:last-child,
+.mon-plain:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.mon-rank-no {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mon-rank > div,
+.mon-plain > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mon-rank b,
+.mon-plain b {
+    display: block;
+    color: #071735;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.mon-rank small,
+.mon-plain small {
+    display: block;
+    margin-top: 3px;
+    color: #8a99b3;
+    font-size: 9px;
+}
+
+.mon-rank em {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #4b5c7d;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.mon-rank em i {
+    color: var(--primary);
+    font-size: 10px;
+}
+
+.mon-plain > i {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .mon-grid,
+    .mon-grid-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .mon-card {
+        padding: 18px 16px 20px;
+    }
+
+    .mon-head {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .mon-score {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .mon-issue {
+        padding: 12px 13px;
+        gap: 11px;
+    }
+
+    .mon-issue-text {
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .mon-tr {
+        grid-template-columns: 1.4fr 0.6fr 0.6fr 0.8fr;
+        font-size: 11px;
+    }
+
+    .mon-issue a {
+        padding: 7px 12px;
+    }
+
+    .mon-issue em {
+        min-width: 30px;
+        padding: 4px 9px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .mon-tr {
+        grid-template-columns: 1.3fr 0.7fr 0.7fr;
+    }
+
+    .mon-tr span:nth-child(4) {
+        display: none;
+    }
+}

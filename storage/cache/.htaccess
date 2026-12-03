@@ -1,0 +1,14 @@
+# =========================================================
+# FOLDER CACHE — TIDAK UNTUK AKSES LANGSUNG DARI BROWSER
+# =========================================================
+# Isi folder ini hanya salinan halaman yang dibuat otomatis
+# oleh sistem. Halaman aslinya tetap diakses lewat PHP,
+# jadi tidak perlu (dan sebaiknya tidak) dibuka langsung.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

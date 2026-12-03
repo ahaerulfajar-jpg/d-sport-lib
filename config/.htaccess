@@ -1,0 +1,7 @@
+# =========================================================
+# FOLDER CONFIG — TIDAK BOLEH DIAKSES LANGSUNG DARI BROWSER
+# =========================================================
+# Semua file di sini hanya dipakai lewat require/include dari PHP,
+# jadi tidak perlu bisa dibuka lewat URL.
+
+Require all denied

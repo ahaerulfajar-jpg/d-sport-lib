@@ -1,0 +1,17 @@
+# =========================================================
+# FOLDER MODUL — AKSES LANGSUNG DARI BROWSER DITOLAK
+# =========================================================
+# PDF modul HANYA boleh dikirim lewat lihat_modul.php, yang
+# memeriksa login + status (publish) dan mencatat unduhan.
+#
+# Dengan aturan ini, modul berstatus draft/pending tidak bisa
+# dibuka lewat URL langsung sekalipun nama filenya diketahui,
+# sehingga modul terkunci tidak bocor sebelum disetujui admin.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

@@ -1,0 +1,3321 @@
+/* =========================================================
+   01. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. ROOT VARIABLES
+========================================================= */
+
+:root {
+    --primary: #2453c5;
+    --primary-dark: #173e9d;
+    --blue: #2f6ff2;
+    --text: #12213f;
+    --muted: #71809a;
+    --bg: #f4f7fb;
+    --white: #fff;
+    --border: #e7ecf3;
+    --shadow: 0 10px 30px rgba(25, 53, 100, 0.08);
+}
+
+
+/* =========================================================
+   03. GLOBAL
+========================================================= */
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   04. MAIN APP LAYOUT
+========================================================= */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   05. SIDEBAR
+========================================================= */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; right: auto; bottom: 0; left: 0; inset: 0 auto 0 0;
+    z-index: 100;
+}
+
+
+/* -------------------------
+   Sidebar Logo
+------------------------- */
+
+.logo-area {
+    height: 82px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--primary);
+    color: #fff;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #ffffff30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.logo-text h2 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.logo-text span {
+    display: block;
+    font-size: 9px;
+    opacity: 0.85;
+}
+
+
+/* -------------------------
+   Sidebar Menu
+------------------------- */
+
+.sidebar-menu {
+    padding: 22px 13px;
+    flex: 1;
+}
+
+.menu-title {
+    margin: 25px 13px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #9ba7ba;
+    letter-spacing: 1px;
+}
+
+.menu-item {
+    height: 47px;
+    margin-bottom: 5px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 10px;
+    color: #71809a;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.menu-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #eaf0ff;
+    color: var(--primary);
+}
+
+.menu-item.active {
+    font-weight: 700;
+}
+
+
+/* -------------------------
+   Sidebar Bottom
+------------------------- */
+
+.sidebar-bottom {
+    padding: 15px 13px 25px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================================================
+   06. TOPBAR
+========================================================= */
+
+.topbar {
+    height: 82px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+/* -------------------------
+   Topbar Icon Button
+------------------------- */
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f6fb;
+    color: #64748b;
+    position: relative;
+}
+
+
+/* -------------------------
+   Notification Badge
+------------------------- */
+
+.notification {
+    position: absolute;
+    top: -3px;
+    right: -2px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: #f44336;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   06b. KOMPONEN MOBILE (SIDEBAR OFF-CANVAS + HAMBURGER)
+   Dijalankan oleh js/sarana.js
+   (#menuToggle, #sidebar, #sidebarOverlay, #sidebarClose)
+========================================================= */
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: #f3f6fb;
+    color: #1f2937;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-toggle:hover {
+    background: #e7efff;
+    color: var(--primary);
+}
+
+.mobile-logo {
+    display: none;
+}
+
+.sidebar-mobile-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--primary);
+    color: #fff;
+}
+
+.sidebar-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.sidebar-mobile-brand .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.sidebar-mobile-brand .logo-text h2 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sidebar-mobile-brand .logo-text span {
+    font-size: 8px;
+    opacity: 0.9;
+}
+
+.sidebar-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0; inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    z-index: 95;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/*
+Kunci scroll halaman saat sidebar terbuka.
+PENTING: jangan pakai touch-action:none di sini, karena
+touch-action turun-temurun ke elemen anak dan akan mematikan
+scroll chip filter serta halaman.
+*/
+body.sidebar-open {
+    overflow: hidden;
+}
+
+/*
+Jaminan scroll vertikal:
+selama sidebar TERTUTUP dan modal detail TIDAK sedang dibuka,
+halaman harus selalu bisa digulir ke bawah. Rule ini menimpa
+style inline yang mungkin tertinggal dari script sebelumnya.
+*/
+body:not(.sidebar-open):not(.modal-open) {
+    overflow: visible !important;
+}
+
+
+/* =========================================================
+   07. PAGE CONTENT
+========================================================= */
+
+.content {
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px 40px 50px;
+}
+
+
+/* -------------------------
+   Breadcrumb
+------------------------- */
+
+.breadcrumb {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    color: #8b98aa;
+}
+
+.breadcrumb a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.breadcrumb i {
+    font-size: 8px;
+    color: #b4bfce;
+}
+
+
+/* =========================================================
+   08. PAGE HEADER
+========================================================= */
+
+.page-header {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-kicker {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #3571e5;
+}
+
+.page-header h1 {
+    margin-bottom: 6px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.page-header p {
+    max-width: 730px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   09. SEARCH
+========================================================= */
+
+.search-section {
+    margin-bottom: 20px;
+}
+
+.search-box {
+    max-width: 760px;
+    height: 52px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(25, 53, 100, 0.04);
+}
+
+.search-box i {
+    color: #8797ad;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent !important;
+    color: #12213f !important;
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: #91a0b4;
+}
+
+
+/* =========================================================
+   10. FILTER
+========================================================= */
+
+.filter-area {
+    min-height: 62px;
+    margin-bottom: 25px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.filter-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    margin-right: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7b889b;
+}
+
+.filter-btn {
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #f2f5f9;
+    color: #65748b;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.filter-btn:hover {
+    background: #e8eef8;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(36, 83, 197, 0.18);
+}
+
+/* Tombol akses galeri di ujung kanan filter area */
+.filter-gallery-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    margin-left: 10px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2f6ff2, #2453c5);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px rgba(36, 83, 197, 0.22);
+    transition: 0.2s;
+}
+
+.filter-gallery-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(36, 83, 197, 0.3);
+}
+
+.filter-gallery-btn i:last-child {
+    font-size: 10px;
+    opacity: 0.85;
+}
+
+
+/* =========================================================
+   11. RESULT INFO
+========================================================= */
+
+.result-info {
+    margin-bottom: 15px;
+}
+
+.result-info strong {
+    display: block;
+    font-size: 17px;
+}
+
+.result-info span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   12. MODULE GRID
+========================================================= */
+
+.module-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* =========================================================
+   13. EQUIPMENT / MATERIAL CARD
+========================================================= */
+
+.equipment-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(20, 48, 93, 0.04);
+    transition: 0.25s;
+}
+
+.equipment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(24, 54, 100, 0.11);
+}
+
+
+/* -------------------------
+   Card Image
+------------------------- */
+
+.module-image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e9f1ff, #f7faff);
+}
+
+.module-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.35s;
+}
+
+.equipment-card:hover .module-image img {
+    transform: scale(1.045);
+}
+
+
+/* -------------------------
+   Class Label
+------------------------- */
+
+.class-label {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #3475ed;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(31, 91, 213, 0.18);
+}
+
+
+/* -------------------------
+   Card Number
+------------------------- */
+
+.card-number {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(18, 33, 63, 0.62);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+
+/* =========================================================
+   14. CARD CONTENT
+========================================================= */
+
+.module-content {
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.module-type {
+    width: max-content;
+    margin-bottom: 11px;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    color: var(--blue);
+    background: #eaf1ff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.module-content h2 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.module-content p {
+    margin-bottom: 15px;
+    font-size: 10.5px;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+
+/* -------------------------
+   Mini Topics
+------------------------- */
+
+.mini-topics {
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mini-topics span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    color: #8190a6;
+}
+
+.mini-topics i {
+    color: #4c7fe6;
+}
+
+
+/* -------------------------
+   Detail Button
+------------------------- */
+
+.detail-btn {
+    height: 41px;
+    margin-top: auto;
+    border: 0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #edf3ff;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.detail-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+
+/* =========================================================
+   14b. KARTU PERALATAN — CLASS KHUSUS (tidak ikut Bola Besar)
+   Selector: .equipment-card[data-category="peralatan"]
+   Tampilan DIKUNCI identik dengan kartu lain, tetapi blok ini
+   berdiri sendiri: perubahan layout kartu Bola Besar TIDAK
+   memengaruhi kartu Peralatan (dan sebaliknya). Ubah gaya
+   kartu Peralatan cukup dari blok ini.
+========================================================= */
+
+.equipment-card[data-category="peralatan"] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(20, 48, 93, 0.04);
+    transition: 0.25s;
+}
+
+.equipment-card[data-category="peralatan"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(24, 54, 100, 0.11);
+}
+
+.equipment-card[data-category="peralatan"] .module-image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e9f1ff, #f7faff);
+}
+
+.equipment-card[data-category="peralatan"] .module-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.35s;
+}
+
+.equipment-card[data-category="peralatan"]:hover .module-image img {
+    transform: scale(1.045);
+}
+
+.equipment-card[data-category="peralatan"] .module-content {
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.equipment-card[data-category="peralatan"] .module-type {
+    width: max-content;
+    margin-bottom: 11px;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    color: var(--blue);
+    background: #eaf1ff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.equipment-card[data-category="peralatan"] .module-content h2 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.equipment-card[data-category="peralatan"] .module-content p {
+    margin-bottom: 15px;
+    font-size: 10.5px;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+.equipment-card[data-category="peralatan"] .mini-topics {
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.equipment-card[data-category="peralatan"] .mini-topics span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    color: #8190a6;
+}
+
+.equipment-card[data-category="peralatan"] .mini-topics i {
+    color: #4c7fe6;
+}
+
+.equipment-card[data-category="peralatan"] .detail-btn {
+    height: 41px;
+    margin-top: auto;
+    border: 0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #edf3ff;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.equipment-card[data-category="peralatan"] .detail-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ===================================
+   KARTU KHUSUS PERALATAN (horizontal)
+   Berbeda dari kartu Bola Besar:
+   foto kecil di samping, teks di kanan
+=================================== */
+
+.tool-card {
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(20, 48, 93, 0.04);
+    transition: 0.25s;
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(24, 54, 100, 0.11);
+}
+
+.tool-image {
+    width: 230px;
+    min-width: 230px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e9f1ff, #f7faff);
+}
+
+.tool-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.35s;
+}
+
+.tool-card:hover .tool-image img {
+    transform: scale(1.045);
+}
+
+.tool-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(18, 33, 63, 0.62);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.tool-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px;
+}
+
+.tool-type {
+    width: max-content;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    color: var(--blue);
+    background: #eaf1ff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.tool-body h2 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.tool-body p {
+    margin-bottom: 14px;
+    font-size: 10.5px;
+    line-height: 1.75;
+    color: var(--muted);
+}
+
+.tool-footer {
+    margin-top: auto;
+}
+
+.tool-footer .detail-btn {
+    width: 100%;
+}
+
+
+/* ===================================
+   DETAIL KHUSUS LAPANGAN
+=================================== */
+
+.facility-wrapper{
+    padding:35px;
+    width:100%;
+}
+
+
+/* HERO IMAGE */
+
+.facility-hero{
+    height:380px;
+    width:100%;
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.facility-hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.facility-overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:35px;
+    color:#fff;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+.facility-overlay span{
+    display:inline-block;
+    background:#3571e5;
+    padding:7px 15px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.facility-overlay h2{
+    margin-top:15px;
+    font-size:32px;
+}
+
+
+/* SUMMARY */
+
+.facility-summary{
+    margin:25px 0;
+    font-size:13px;
+    line-height:1.8;
+    color:#64748b;
+}
+
+
+/* UKURAN LAPANGAN */
+
+.facility-size{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    width:100%;
+    margin:25px 0 35px;
+}
+
+.facility-size-card{
+    height:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#edf3ff;
+    border-radius:20px;
+}
+
+.facility-size-card strong{
+    display:block;
+    font-size:27px;
+    color:#2453c5;
+}
+
+.facility-size-card span{
+    font-size:11px;
+    color:#71809a;
+}
+
+/* INFORMASI LAPANGAN */
+
+.facility-info-box{
+    width:100%;
+    margin:25px 0;
+    padding:25px;
+    background:#fbfcfe;
+    border:1px solid #e7ecf3;
+    border-radius:20px;
+}
+
+.facility-info-box h3{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+    font-size:16px;
+    color:#12213f;
+}
+
+.facility-info-box h3 i{
+    color:#f4ad34;
+}
+
+.facility-info-box ul{
+    padding-left:20px;
+}
+
+.facility-info-box li{
+    margin-bottom:12px;
+    font-size:13px;
+    line-height:1.7;
+    color:#64748b;
+}
+
+
+/* DETAIL BAGIAN LAPANGAN */
+
+.field-information{
+    width:100%;
+    border:1px solid #e7ecf3;
+    border-radius:22px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.field-information h3{
+    margin-bottom:15px;
+    font-size:16px;
+    color:#12213f;
+}
+
+.field-information img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.field-information ul{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    padding:0;
+    list-style:none;
+}
+
+
+.field-information li{
+    background:#f5f8ff;
+    padding:12px;
+    border-radius:12px;
+    font-size:12px;
+    color:#607087;
+}
+
+
+/* =========================================
+   OVERRIDE DETAIL LAPANGAN FULL WIDTH
+========================================= */
+
+.material-modal-card.facility-modal{
+    display:block !important;
+    width:min(900px,95%) !important;
+    max-height:92vh;
+    overflow-y:auto;
+    padding:0;
+}
+
+.facility-modal .facility-wrapper{
+    width:100%;
+    padding:35px;
+}
+
+
+/* HERO FULL WIDTH */
+
+.facility-modal .facility-hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+/* SUMMARY */
+
+.facility-modal .facility-summary{
+    width:100%;
+    margin:25px 0;
+    font-size:14px;
+    line-height:1.8;
+}
+
+
+/* UKURAN LAPANGAN */
+
+.facility-modal .facility-size{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.facility-modal .facility-size-card{
+    height:130px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+
+/* BAGIAN LAPANGAN */
+
+.facility-modal .field-information{
+    width:100%;
+    margin-top:30px;
+}
+
+.facility-modal .field-information ul{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.facility-modal .field-information li{
+    padding:15px;
+    text-align:center;
+}
+
+.facility-modal .field-information img{
+    width:100%;
+    aspect-ratio:2 / 1;
+    height:auto;
+    object-fit:contain;
+    display:block;
+    background:#f8fafc;
+    border-radius:18px;
+}
+
+
+/* FAKTA MENARIK */
+
+.facility-modal .fun-fact{
+    width:100%;
+    margin-top:25px;
+}
+
+
+/* BUTTON */
+
+.facility-modal .modal-done{
+    margin-top:15px;
+}
+
+/* ===============================
+   FITNESS DETAIL
+================================ */
+
+.fitness-wrapper{
+    width:100%;
+    max-width:none;
+    min-width:0;
+    padding:35px 40px 45px;
+    box-sizing:border-box;
+    grid-column:1/-1;
+    flex:1 1 100%;
+}
+
+/* HERO */
+.fitness-hero{
+    width:100%;
+    height:360px;
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    margin-bottom:28px;
+    background:#e9eef5;
+}
+
+.fitness-hero img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+}
+
+.fitness-hero>div{
+    position:absolute;
+    top:auto; right:0; bottom:0; left:0; inset:auto 0 0;
+    padding:45px 40px 35px;
+    color:#fff;
+    background:linear-gradient(to bottom,transparent,rgba(0,0,0,.15) 20%,rgba(0,0,0,.8));
+}
+
+.fitness-hero span{
+    display:inline-block;
+    padding:8px 17px;
+    background:#3571e5;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.fitness-hero h2{
+    max-width:650px;
+    margin:14px 0 0;
+    font-size:34px;
+    line-height:1.2;
+    font-weight:700;
+}
+
+/* SUMMARY */
+.fitness-summary{
+    width:100%;
+    margin:0 0 35px;
+    color:#64748b;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* SECTION TITLE */
+.fitness-title{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:32px 0 18px;
+    color:#0f172a;
+    font-size:19px;
+    font-weight:700;
+}
+
+.fitness-title i{color:#3571e5}
+
+/* TOOLS */
+.fitness-tools{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+}
+
+.fitness-tool-card{
+    width:100%;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-sizing:border-box;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:20px;
+    transition:.2s ease;
+}
+
+.fitness-tool-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(15,23,42,.08);
+}
+
+.fitness-tool-card img{
+    width:100%;
+    height:200px;
+    display:block;
+    object-fit:cover;
+    background:#eef2f7;
+}
+
+.fitness-tool-card h4{
+    margin:0;
+    padding:18px 18px 7px;
+    color:#0f172a;
+    font-size:16px;
+    line-height:1.4;
+}
+
+.fitness-tool-card p{
+    margin:0;
+    padding:0 18px 20px;
+    color:#64748b;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* COMPONENTS */
+.fitness-components{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:15px;
+}
+
+.fitness-components div{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    box-sizing:border-box;
+    background:#edf3ff;
+    border:1px solid #dbe7ff;
+    border-radius:15px;
+    color:#334155;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* INFO & BUTTON */
+.fitness-wrapper .facility-info-box,
+.fitness-wrapper .fun-fact{
+    width:100%;
+    box-sizing:border-box;
+}
+
+.fitness-wrapper .facility-info-box{margin-top:30px}
+.fitness-wrapper .fun-fact{margin-top:20px}
+
+.fitness-wrapper .modal-done{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:28px;
+    box-sizing:border-box;
+}
+
+
+/* =========================================================
+   15. EMPTY STATE
+========================================================= */
+
+.empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #cad5e4;
+    border-radius: 18px;
+}
+
+.empty-state > div {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 13px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #edf3ff;
+    color: #3571e5;
+    font-size: 22px;
+}
+
+.empty-state h3 {
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+.empty-state p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   16. MATERIAL DETAIL MODAL
+========================================================= */
+
+.material-modal {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0; inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s;
+}
+
+.material-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* -------------------------
+   Modal Backdrop
+------------------------- */
+
+.material-modal-backdrop {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0; inset: 0;
+    background: rgba(11, 24, 50, 0.66);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+
+/* -------------------------
+   Modal Card
+------------------------- */
+
+.material-modal-card {
+    width: min(1040px, 100%);
+    max-height: 92vh;
+    overflow: auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 32px 90px rgba(7, 25, 62, 0.28);
+    transform: translateY(16px) scale(0.985);
+    transition: 0.25s;
+}
+
+.material-modal-card:has(.vertical-detail) {
+    display: block;
+    width: min(900px, 100%);
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    max-height: 94vh;
+    border-radius: 20px;
+}
+
+.material-modal-card:has(.vertical-detail) > .vertical-detail {
+    max-height: 94vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.material-modal.show .material-modal-card {
+    transform: translateY(0) scale(1);
+}
+
+
+/* -------------------------
+   Modal Close Button
+------------------------- */
+
+.modal-close {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 8;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #33455f;
+    box-shadow: 0 8px 24px rgba(14, 33, 70, 0.12);
+}
+
+
+/* =========================================================
+   17. MODAL GALLERY
+========================================================= */
+
+.detail-gallery {
+    min-height: 620px;
+    padding: 18px;
+    display: grid;
+    grid-template-rows: 1.5fr 0.9fr;
+    gap: 13px;
+    background: #eaf1ff;
+}
+
+
+/* =========================================================
+    17b. VERTICAL DETAIL (BOLA BESAR & PERALATAN)
+========================================================= */
+
+.vertical-detail {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+/* Label kategori tampil sebagai chip rapi di atas judul (gambar cover dihapus) */
+.vertical-category {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: #3571e5;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(35, 87, 199, 0.25);
+}
+
+/* Tombol tutup modal kini berada di atas kartu putih, jadi diberi warna lembut
+   agar tetap terlihat jelas (sebelumnya menempel di atas gambar cover) */
+.vertical-detail .modal-close {
+    background: #eef3fb;
+    border: 1px solid #dfe7f3;
+    box-shadow: 0 6px 18px rgba(14, 33, 70, 0.12);
+}
+
+.vertical-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 32px 36px 40px;
+}
+
+.vertical-content .detail-heading {
+    margin-bottom: 0;
+}
+
+.vertical-content .detail-summary {
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #607087;
+}
+
+.vertical-content .detail-learning-box {
+    margin-bottom: 0;
+}
+
+.vertical-content .fun-fact {
+    margin-bottom: 0;
+}
+
+.vertical-content .modal-done {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+.vertical-usage {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 26px;
+    background: #fbfcfe;
+    border: 1px solid #e7ecf3;
+    border-radius: 18px;
+}
+
+.vertical-usage-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #243b63;
+}
+
+.vertical-usage-header i {
+    color: #3571e5;
+}
+
+.vertical-usage-image {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f1f5f9;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.vertical-usage-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-image-main,
+.detail-image-secondary {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #dfe9f8;
+}
+
+.detail-image-main img,
+.detail-image-secondary img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-image-main::after,
+.detail-image-secondary::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0; inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 55%,
+        rgba(6, 25, 64, 0.34)
+    );
+}
+
+
+/* -------------------------
+   Detail Category
+------------------------- */
+
+.detail-category {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #3571e5;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* -------------------------
+   Secondary Image Caption
+------------------------- */
+
+.detail-image-secondary span {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   18. MODAL DETAIL CONTENT
+========================================================= */
+
+.detail-content {
+    position: relative;
+    z-index: 1;
+    padding: 42px 42px 34px;
+}
+
+
+/* -------------------------
+   Detail Heading
+------------------------- */
+
+.detail-heading {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.detail-icon {
+    width: 54px;
+    height: 54px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #edf3ff;
+    color: #3571e5;
+    font-size: 22px;
+}
+
+.detail-kicker {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #3571e5;
+}
+
+.detail-heading h2 {
+    font-size: 25px;
+    line-height: 1.25;
+}
+
+
+/* -------------------------
+   Detail Summary
+------------------------- */
+
+.detail-summary {
+    margin-bottom: 22px;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #607087;
+}
+
+
+/* =========================================================
+   19. DETAIL LEARNING BOX
+========================================================= */
+
+.detail-learning-box {
+    margin-bottom: 17px;
+    padding: 18px 19px;
+    background: #fbfcfe;
+    border: 1px solid #e6ebf3;
+    border-radius: 16px;
+}
+
+.detail-box-title {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #243b63;
+}
+
+.detail-box-title i {
+    color: #f4ad34;
+}
+
+.detail-learning-box ul {
+    padding-left: 19px;
+}
+
+.detail-learning-box li {
+    margin: 8px 0;
+    padding-left: 3px;
+    font-size: 11px;
+    line-height: 1.85;
+    color: #66768e;
+}
+
+
+/* =========================================================
+   20. FUN FACT
+========================================================= */
+
+.fun-fact {
+    margin-bottom: 20px;
+    padding: 15px 16px;
+    display: flex;
+    gap: 12px;
+    border: 1px solid #f5e7b7;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff8df, #fffdf4);
+}
+
+.fun-fact-icon {
+    width: 35px;
+    height: 35px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #fff0b7;
+    color: #eda918;
+}
+
+.fun-fact strong {
+    font-size: 11px;
+    color: #6c5317;
+}
+
+.fun-fact p {
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.7;
+    color: #8c753f;
+}
+
+
+/* =========================================================
+   21. MODAL DONE BUTTON
+========================================================= */
+
+.modal-done {
+    height: 43px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #3571e5;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Tombol "Sudah Paham" bergaya pill seperti pada referensi: teks + ikon
+   di tengah, sudut penuh, lebar mengikuti isi (bukan selebar kartu). */
+
+.material-modal-card:has(.vertical-detail) .modal-done,
+.facility-modal .modal-done {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 34px;
+    gap: 10px;
+    align-self: center;
+    justify-content: center;
+    margin: 12px auto 0;
+    border: 0;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    background: #3571e5;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(53, 113, 229, 0.28);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.material-modal-card:has(.vertical-detail) .modal-done i,
+.facility-modal .modal-done i {
+    font-size: 14px;
+}
+
+.material-modal-card:has(.vertical-detail) .modal-done:hover,
+.facility-modal .modal-done:hover {
+    background: #2f63cf;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(53, 113, 229, 0.34);
+}
+
+.material-modal-card:has(.vertical-detail) .modal-done:active,
+.facility-modal .modal-done:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(53, 113, 229, 0.28);
+}
+
+/* =================================
+   SENAM DETAIL STYLE
+================================= */
+
+.senam-wrapper{
+    padding:35px 40px 45px;
+    box-sizing:border-box;
+    width:100% !important;
+    display:block !important;
+}
+
+
+
+/* HERO */
+.senam-hero{
+    width:100%;
+    height:360px;
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    margin-bottom:28px;
+    background:#e9eef5;
+}
+
+.senam-hero img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+
+.senam-hero > div{
+    position:absolute;
+    top:auto; right:0; bottom:0; left:0; inset:auto 0 0;
+    padding:45px 40px 35px;
+    color:#fff;
+    background:linear-gradient(to bottom,transparent,rgba(0,0,0,.75));
+}
+
+.senam-hero span{
+    display:inline-block;
+    background:#3571e5;
+    padding:8px 17px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.senam-hero h2{
+    margin:14px 0 0;
+    font-size:34px;
+    line-height:1.2;
+    font-weight:700;
+}
+
+/* SUMMARY */
+.senam-summary{
+    width:100%;
+    margin-bottom:35px;
+    color:#64748b;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* TITLE */
+.senam-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:32px 0 18px;
+    color:#12213f;
+    font-size:19px;
+    font-weight:700;
+}
+
+.senam-title i{
+    color:#3571e5;
+}
+
+/* CARD */
+.senam-tools{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:25px;
+
+}
+
+.senam-tool-card{
+    background:#fff;
+    min-height:430px;
+    display:flex;
+    flex-direction:column;
+    border:1px solid #e7ecf3;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.25s ease;
+    box-shadow:0 8px 25px rgba(20,48,93,.05);
+}
+
+.senam-tool-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(20,48,93,.12);
+}
+
+.senam-tool-card img{
+    width:100%;
+    height:210px;
+    display:block;
+    object-fit:cover;
+    background:#f1f5f9;
+}
+
+.senam-tool-card h4{
+    padding:18px 18px 8px;
+    margin:0;
+    color:#12213f;
+    min-height:30px;
+    font-size:17px;
+    font-weight:700;
+}
+
+.senam-tool-card p{
+    padding:0 18px 22px;
+    flex:1;
+    margin:0;
+    color:#71809a;
+    min-height:90px;
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* KOMPONEN */
+.senam-components{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.senam-components div{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:18px;
+    background:#edf3ff;
+    border-radius:16px;
+    color:#334155;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* INFO BOX */
+.senam-wrapper .facility-info-box{
+    width:100%;
+    margin-top:30px;
+    padding:25px;
+    background:#fbfcfe;
+    border:1px solid #e7ecf3;
+    border-radius:20px;
+}
+
+.senam-wrapper .facility-info-box h3{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+.senam-wrapper .facility-info-box h3 i{
+    color:#f4ad34;
+}
+
+.senam-wrapper .facility-info-box li{
+    margin-bottom:12px;
+    color:#64748b;
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* =========================================
+   FIX SENAM FULL WIDTH MODAL
+========================================= */
+
+
+/* Modal senam full area */
+.material-modal-card:has(.senam-wrapper){
+    width:min(1100px,95%) !important;
+    max-width:none !important;
+    display:block !important;
+    overflow-y:auto;
+}
+
+
+
+/* Wrapper utama */
+.senam-wrapper{
+    width:100% !important;
+    max-width:none !important;
+    padding:35px 50px 45px !important;
+    display:block !important;
+
+}
+
+
+
+/* Hero full */
+.senam-hero{
+    width:100% !important;
+    height:380px;
+}
+
+
+
+/* Summary full */
+.senam-summary{
+    width:100% !important;
+}
+
+
+
+/* ==========================
+   CARD LATIHAN
+========================== */
+
+.senam-tools{
+    width:100% !important;
+    display:grid !important;
+    grid-template-columns:repeat(3,1fr) !important;
+    gap:24px !important;
+}
+
+
+
+.senam-tool-card{
+    width:100% !important;
+    min-width:0 !important;
+}
+
+
+
+/* gambar card */
+
+.senam-tool-card img{
+    width:100% !important;
+    height:220px !important;
+    object-fit:cover !important;
+}
+
+
+
+/* ==========================
+   KOMPONEN
+========================== */
+
+
+.senam-components{
+    width:100% !important;
+    display:grid !important;
+    grid-template-columns:repeat(4,1fr) !important;
+    gap:18px !important;
+
+}
+
+
+
+.senam-components div{
+    width:100% !important;
+}
+
+
+
+/* ==========================
+   INFO BOX
+========================== */
+
+.senam-wrapper .facility-info-box{
+    width:100% !important;
+}
+
+
+
+/* ==========================
+   FAKTA MENARIK
+========================== */
+.senam-wrapper .fun-fact{
+    width:100% !important;
+}
+
+
+
+/* BUTTON */
+
+.senam-wrapper .modal-done{
+    width:max-content;
+}
+
+
+/* =========================================================
+   21b. UNIFIED DETAIL CARD (BOLA BESAR + LAPANGAN)
+   Satu desain card detail untuk dua tampilan sekaligus:
+   - .vertical-detail (kartu Bola Besar / Peralatan)
+   - .facility-modal  (kartu Lapangan / Fasilitas)
+   Murni perubahan CSS: struktur HTML/PHP & nama class tetap.
+========================================================= */
+
+/* --- Shell kartu: lebar, sudut, dan perilaku gulir sama --- */
+
+.material-modal-card:has(.vertical-detail),
+.material-modal-card.facility-modal {
+    display: block !important;
+    width: min(900px, 100%) !important;
+    max-height: 94vh;
+    overflow: hidden;
+    border-radius: 25px;
+    background: #fff;
+}
+
+.material-modal-card:has(.vertical-detail) > .vertical-detail,
+.material-modal-card.facility-modal > .facility-wrapper {
+    max-height: 94vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Padding & ritme konten sama --- */
+
+.vertical-content,
+.facility-modal .facility-wrapper {
+    padding: 32px 36px 40px;
+}
+
+.facility-modal .facility-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Badge kategori: satu gaya pill di kedua kartu --- */
+
+.vertical-category,
+.facility-modal .facility-overlay span {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #3571e5;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(35, 87, 199, 0.25);
+}
+
+/* --- Blok judul kartu Lapangan meniru .detail-heading:
+       badge, lalu ikon kotak + kicker + judul sejajar --- */
+
+.facility-modal .facility-hero {
+    display: contents;
+}
+
+.facility-modal .facility-overlay {
+    order: 1;
+    position: static;
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    margin: 0 0 22px;
+    padding: 0;
+    color: inherit;
+    background: none;
+}
+
+.facility-modal .facility-overlay::before {
+    content: "\f279";
+    grid-column: 1;
+    grid-row: 2;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #edf3ff;
+    color: #3571e5;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 21px;
+}
+
+.facility-modal .facility-overlay span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    margin-bottom: 14px;
+}
+
+.facility-modal .facility-overlay h2 {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: inherit;
+}
+
+.facility-modal .facility-overlay h2::before {
+    content: "MATERI BERGAMBAR";
+    display: block;
+    margin-bottom: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #3571e5;
+}
+
+/* Foto utama kartu Lapangan menjadi panel gambar seperti kartu Bola Besar */
+
+.facility-modal .facility-hero img {
+    order: 2;
+    width: 100%;
+    height: 260px;
+    margin: 0 0 22px;
+    object-fit: cover;
+    border-radius: 20px;
+    background: #f1f5f9;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+}
+
+/* --- Ringkasan seragam --- */
+
+.vertical-content .detail-summary,
+.facility-modal .facility-summary {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #607087;
+}
+
+.facility-modal .facility-summary {
+    order: 3;
+    margin: 0 0 22px;
+}
+
+/* --- Chip ukuran lapangan mengikuti bahasa desain kartu --- */
+
+.facility-modal .facility-size {
+    order: 4;
+    margin: 0 0 22px;
+    gap: 14px;
+}
+
+.facility-modal .facility-size-card {
+    height: auto;
+    min-height: 92px;
+    padding: 16px 12px;
+    gap: 3px;
+    border-radius: 16px;
+    background: #f5f8ff;
+}
+
+.facility-modal .facility-size-card strong {
+    font-size: 21px;
+    color: #2453c5;
+}
+
+.facility-modal .facility-size-card span {
+    font-size: 11px;
+    color: #71809a;
+}
+
+/* --- Box "Apa yang perlu kamu tahu?" identik di kedua kartu --- */
+
+.facility-modal .facility-info-box {
+    order: 5;
+    width: 100%;
+    margin: 0 0 22px;
+    padding: 18px 19px;
+    background: #fbfcfe;
+    border: 1px solid #e6ebf3;
+    border-radius: 16px;
+}
+
+.facility-modal .facility-info-box h3 {
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #243b63;
+}
+
+.facility-modal .facility-info-box h3 i {
+    color: #f4ad34;
+}
+
+.facility-modal .facility-info-box li {
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #66768e;
+}
+
+.detail-box-title {
+    font-size: 13px;
+}
+
+.detail-learning-box li {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* --- Panel "Spesifikasi Bola" (di atas Foto Cara Penggunaannya) --- */
+
+.ball-spec {
+    order: 6;
+    margin: 0 0 22px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fbfcfe;
+    border: 1px solid #e7ecf3;
+    border-radius: 18px;
+}
+
+.ball-spec-header {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #243b63;
+}
+
+.ball-spec-header i {
+    color: #3571e5;
+}
+
+.ball-spec-image {
+    border-radius: 16px;
+    background: #f1f5f9;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.ball-spec-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #fff;
+    display: block;
+    border-radius: 16px;
+}
+
+/* --- Panel gambar ("Foto Cara Penggunaannya" / "Bagian Lapangan") seragam --- */
+
+.vertical-usage,
+.facility-modal .field-information {
+    margin: 0;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fbfcfe;
+    border: 1px solid #e7ecf3;
+    border-radius: 18px;
+}
+
+.facility-modal .vertical-usage {
+    order: 7;
+    margin: 0 0 22px;
+}
+
+.facility-modal .field-information {
+    order: 8;
+    margin: 0 0 22px;
+}
+
+.vertical-usage-header,
+.facility-modal .field-information h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #243b63;
+}
+
+.vertical-usage-header i,
+.facility-modal .field-information h3 i {
+    color: #3571e5;
+}
+
+.vertical-usage-image,
+.facility-modal .field-information img {
+    border-radius: 16px;
+    background: #f1f5f9;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.vertical-usage-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #f1f5f9;
+    display: block;
+}
+
+.facility-modal .field-information img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+}
+
+/* --- Fakta menarik & tombol: ritme penutup sama --- */
+
+.facility-modal .fun-fact {
+    order: 9;
+    margin: 0;
+}
+
+.facility-modal .modal-done {
+    order: 10;
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+/* --- Tombol "Sudah Paham": gaya pill, lihat aturan di bagian 21 --- */
+
+/* --- Tombol tutup sama di kedua kartu --- */
+
+.material-modal-card:has(.vertical-detail) .modal-close,
+.facility-modal .modal-close {
+    background: #eef3fb;
+    border: 1px solid #dfe7f3;
+    color: #33455f;
+    box-shadow: 0 6px 18px rgba(14, 33, 70, 0.12);
+}
+
+/* --- Penyesuaian layar kecil untuk desain terpadu --- */
+
+@media (max-width: 700px) {
+
+    .facility-modal .facility-hero img {
+        height: 190px;
+        border-radius: 16px;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+    }
+
+    .facility-modal .facility-overlay {
+        grid-template-columns: 46px minmax(0, 1fr);
+        column-gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .facility-modal .facility-overlay::before {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        font-size: 18px;
+    }
+
+    .facility-modal .facility-overlay h2 {
+        font-size: 20px;
+    }
+
+    .facility-modal .field-information {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .material-modal-card:has(.vertical-detail) .modal-done,
+    .facility-modal .modal-done {
+        height: 48px;
+        padding: 0 26px;
+        font-size: 13.5px;
+        margin-top: 14px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET (MAX 1180px)
+========================================================= */
+
+@media (max-width: 1180px) {
+
+    .content {
+        padding: 25px;
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tool-image {
+        width: 190px;
+        min-width: 190px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE (MAX 800px)
+   Sidebar off-canvas + chip filter scroll + topbar sticky
+========================================================= */
+
+@media (max-width: 800px) {
+
+    /* Gulir halus, target scroll tidak tertutup topbar */
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+    }
+
+    /* Dua foto detail bersebelahan + ringkas agar teks penjelasan langsung terlihat */
+    .detail-gallery {
+        min-height: 0;
+        padding: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        aspect-ratio: 16 / 9;
+        gap: 12px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* --- Sidebar menjadi off-canvas --- */
+    .menu-toggle {
+        display: flex;
+    }
+
+    .sidebar {
+        display: flex;
+        width: 280px;
+        max-width: 82vw;
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18);
+        will-change: transform;
+        z-index: 110;
+
+        /* Menu sidebar bisa digulir ke bawah di layar kecil */
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-mobile-header {
+        display: flex;
+    }
+
+    .logo-area.sidebar-desktop-logo {
+        display: none;
+    }
+
+    .sidebar-menu {
+        padding: 16px 14px;
+    }
+
+    .sidebar-bottom {
+        padding: 14px 14px 22px;
+    }
+
+    /* --- Topbar sticky + hamburger --- */
+    .topbar {
+        height: 70px;
+        padding: 0 20px;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 60;
+    }
+
+    .mobile-logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .mobile-logo .logo-icon {
+        width: 38px;
+        height: 38px;
+        background: #e8efff;
+        color: var(--primary);
+    }
+
+    .mobile-logo strong {
+        display: block;
+        font-size: 13px;
+    }
+
+    .mobile-logo small {
+        display: block;
+        color: #8996a9;
+        font-size: 8px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    /* --- Chip filter digeser horizontal --- */
+    .filter-left {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #c3d0e6 #eef2f8;
+        padding-bottom: 6px;
+    }
+
+    .filter-left::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .filter-left::-webkit-scrollbar-track {
+        background: #eef2f8;
+        border-radius: 10px;
+    }
+
+    .filter-left::-webkit-scrollbar-thumb {
+        background: #c3d0e6;
+        border-radius: 10px;
+    }
+
+    .filter-left::-webkit-scrollbar-thumb:hover {
+        background: #9db2d6;
+    }
+
+    .filter-label,
+    .filter-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .module-grid {
+        gap: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MODAL DETAIL (MAX 700px)
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .material-modal {
+        padding: 8px;
+    }
+
+    .material-modal-card {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        border-radius: 18px;
+    }
+
+    .material-modal-card.facility-modal,
+    .material-modal-card:has(.senam-wrapper),
+    .material-modal-card:has(.vertical-detail) {
+        width: 100% !important;
+        max-height: 96vh;
+        border-radius: 12px;
+    }
+
+    .detail-gallery {
+        min-height: 0;
+        padding: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        aspect-ratio: 16 / 9;
+        gap: 12px;
+    }
+
+    .detail-content {
+        padding: 24px 20px 26px;
+    }
+
+    .detail-heading h2 {
+        font-size: 20px;
+    }
+
+    /* Vertical detail mobile */
+    .vertical-content {
+        padding: 24px 20px 30px;
+        gap: 20px;
+    }
+
+    .vertical-usage {
+        padding: 18px 20px;
+        gap: 14px;
+    }
+
+    .vertical-usage-image img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    /* Lapangan */
+    .facility-wrapper,
+    .facility-modal .facility-wrapper {
+        padding: 18px;
+    }
+
+    .facility-hero {
+        height: 240px;
+    }
+
+    .facility-overlay {
+        padding: 20px;
+    }
+
+    .facility-overlay h2 {
+        font-size: 21px;
+    }
+
+    .facility-size,
+    .facility-modal .facility-size {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .facility-size-card,
+    .facility-modal .facility-size-card {
+        height: 96px;
+        border-radius: 15px;
+    }
+
+    .facility-size-card strong {
+        font-size: 21px;
+    }
+
+    .field-information {
+        padding: 16px;
+    }
+
+    .field-information ul,
+    .facility-modal .field-information ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    /* Kebugaran */
+    .fitness-wrapper {
+        padding: 20px;
+    }
+
+    .fitness-hero {
+        height: 240px;
+    }
+
+    .fitness-tools {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .fitness-tool-card img {
+        height: 150px;
+    }
+
+    .fitness-components {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    /* Senam (pakai !important karena style dasarnya juga !important) */
+    .senam-wrapper {
+        padding: 20px !important;
+    }
+
+    .senam-hero {
+        height: 240px !important;
+    }
+
+    .senam-tools {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+
+    .senam-tool-card img {
+        height: 150px !important;
+    }
+
+    .senam-components {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - HP KECIL (MAX 550px)
+========================================================= */
+
+@media (max-width: 550px) {
+
+    .topbar {
+        height: 64px;
+        padding: 0 13px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 14px;
+        font-size: 10px;
+    }
+
+    .page-header {
+        margin-bottom: 18px;
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .page-header p {
+        font-size: 11px;
+    }
+
+    .search-box {
+        height: 48px;
+        padding: 0 15px;
+        gap: 10px;
+        border-radius: 10px;
+    }
+
+    .filter-area {
+        padding: 8px 10px;
+    }
+
+    .module-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .module-image {
+        height: 250px;
+    }
+
+    /* Mirror class khusus Peralatan (tetap konsisten di HP kecil) */
+    .equipment-card[data-category="peralatan"] .module-image {
+        height: 250px;
+    }
+
+    /* Kartu Peralatan makin ringkas di HP: foto ~110px di samping */
+    .tool-image {
+        width: 108px;
+        min-width: 108px;
+    }
+
+    .tool-body {
+        padding: 14px 15px;
+    }
+
+    .tool-body h2 {
+        font-size: 14px;
+    }
+
+    .tool-body p {
+        font-size: 10px;
+    }
+
+    .material-modal {
+        padding: 4px;
+    }
+
+    .material-modal-card {
+        border-radius: 15px;
+    }
+
+    .detail-gallery {
+        min-height: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        aspect-ratio: 4 / 3;
+        gap: 10px;
+    }
+
+    .detail-content {
+        padding: 20px 16px 22px;
+    }
+
+    /* Vertical detail mobile kecil */
+    .vertical-content {
+        padding: 16px 14px 22px;
+        gap: 14px;
+    }
+
+    .vertical-usage {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .vertical-usage-image img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    .detail-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+    }
+
+    .facility-wrapper,
+    .facility-modal .facility-wrapper,
+    .fitness-wrapper,
+    .senam-wrapper {
+        padding: 15px !important;
+    }
+
+    .facility-hero,
+    .fitness-hero,
+    .senam-hero {
+        height: 230px !important;
+    }
+
+    .facility-size,
+    .facility-modal .facility-size {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .field-information ul,
+    .facility-modal .field-information ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fitness-tools,
+    .fitness-components,
+    .senam-tools,
+    .senam-components {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .fitness-tool-card img {
+        height: 210px;
+    }
+
+    .senam-tool-card img {
+        height: 210px !important;
+    }
+
+}
+
+/* ===========================
+   LONCENG NOTIFIKASI (panel)
+   =========================== */
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: min(310px, calc(100vw - 28px));
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(25, 53, 100, .15);
+    overflow: hidden;
+    z-index: 120;
+}
+
+.notification-panel.show {
+    display: block;
+}
+
+.notification-panel-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notification-panel-header strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.notification-panel-header span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #eef2f7;
+    transition: .2s;
+}
+
+.notification-item:hover {
+    background: #f8faff;
+}
+
+.notification-item > i {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf3ff;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.notification-item strong,
+.notification-item span {
+    display: block;
+}
+
+.notification-item strong {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--text);
+}
+
+.notification-item span {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.notification-empty {
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================
+   MODAL BANTUAN
+========================= */
+.help-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(15, 23, 42, .45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 500;
+}
+
+.help-modal.show {
+    display: flex;
+}
+
+.help-card {
+    width: 100%;
+    max-width: 440px;
+    width: min(440px, 100%);
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .22);
+}
+
+.help-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.help-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf1ff;
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.help-card h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.help-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.help-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.help-actions a {
+    height: 44px;
+    border-radius: 11px;
+    background: #edf3ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 620px) {
+    .help-card {
+        padding: 26px 18px 20px;
+        border-radius: 16px;
+    }
+
+    .help-card h2 {
+        font-size: 16px;
+    }
+
+    .help-card p {
+        font-size: 11px;
+        padding: 0 4px;
+    }
+
+    .help-actions {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .help-actions a {
+        height: 42px;
+        font-size: 10px;
+    }
+}
